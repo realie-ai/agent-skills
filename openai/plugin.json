@@ -61,7 +61,7 @@
         "defaultPrompt": [
           "Look up 140 New Montgomery St, San Francisco, CA 94105: assessed value, property tax, and last sale.",
           "Look up San Francisco parcel 0207-032. Who owns it, and what is it assessed at?",
-          "Find house sales with 3+ beds in the last 12 months within 1 mile of Dolores Park, San Francisco."
+          "Find house sales with 3+ beds in the last 12 months within 1 mile of Mount Davidson, San Francisco."
         ],
         "brandColor": "#20C1AE",
         "composerIcon": "./assets/icon.png",
