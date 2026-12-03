@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "realie",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "U.S. property data from Realie: parcel lookup by address or APN, property search, nearby parcels, and comparable sales, via Realie's hosted MCP server.",
   "author": {
     "name": "Realie",
@@ -12,20 +12,38 @@
   "repository": "https://github.com/realie-ai/agent-skills",
   "license": "MIT",
   "keywords": [
-    "realie",
     "property data",
+    "property records",
+    "real estate",
+    "public records",
+    "county records",
+    "assessor",
     "parcel",
     "apn",
-    "real estate",
+    "property tax",
+    "tax assessment",
+    "property owner",
+    "owner lookup",
+    "mortgage",
+    "lien",
+    "deed",
+    "foreclosure",
+    "home value",
+    "property value",
+    "avm",
+    "appraisal",
     "comps",
-    "avm"
+    "comparable sales",
+    "sales history",
+    "address lookup",
+    "real estate investing"
   ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Realie",
-        "shortDescription": "U.S. property records & comps",
-        "longDescription": "Look up U.S. property data in ChatGPT: parcel records, property owners, sales history, mortgages, liens, foreclosures, tax assessments, building details, and automated value estimates (AVM) for 164M+ parcels across all 50 states and DC.\n\nRealie normalizes county assessor and recorder data into one record per parcel. You can:\n- Look up a property by street address, or by parcel ID / APN plus state and county\n- Search properties in a state by county, city, ZIP code, address, use code, foreclosure status, or recent sale date\n- Find properties near a latitude/longitude within a radius\n- Pull comparable sales near a subject property, filtered by size, beds, baths, price, property type, and time frame\n- Search properties by owner name\n\nCommon uses: real estate investing and deal analysis, property valuation and comps, property and collateral research, portfolio research, and market research.\n\nAll tools are read-only. List tools return up to 10 properties per call and continue with a cursor or offset.\n\nRequires a Realie account with API access; you sign in with Realie when you connect. Each successful tool call counts toward your existing Realie plan.\n\nRealie is not a consumer reporting agency. Realie data may not be used to decide an individual's eligibility for credit, insurance, employment, or housing.",
+        "shortDescription": "Property records & home values",
+        "longDescription": "Look up U.S. property data in ChatGPT from county assessor and recorder public records, covering all 50 states and 3,100+ counties.\n\nA property record can include the owner of record, deed and sales history, property tax and assessment, parcel number (APN), lot size, zoning, building details, an automated home value estimate (AVM), and mortgage, lien, and foreclosure information.\n\nYou can:\n- Look up a property by street address, or by parcel number plus state and county\n- Search by county, city, ZIP code, land use, or recorded foreclosure filings\n- Find properties near a map point\n- Pull comparable sales filtered by size, beds, baths, price, and sale date\n- Search properties by owner name\n\nCommon uses: real estate investing, home valuation, appraisal research, and property due diligence.\n\nThese are public records, not active for-sale listings, and new sales can take months to appear. All tools are read-only. Sign in with a Realie account when you connect.\n\nOwner names come from public county records and are for property and collateral research, not for locating individuals. Realie is not a consumer reporting agency. Realie data may not be used to decide an individual's eligibility for credit, insurance, employment, or housing.",
         "developerName": "Realie",
         "category": "Data & Analytics",
         "capabilities": [
@@ -41,9 +59,9 @@
         "privacyPolicyURL": "https://www.realie.ai/privacy",
         "termsOfServiceURL": "https://www.realie.ai/terms",
         "defaultPrompt": [
-          "Look up 10663 Fairhaven Way, Orlando, FL. What's it worth and when did it last sell?",
-          "Find 3+ bed house sales from the last year within 1 mile of 10663 Fairhaven Way, Orlando, FL.",
-          "Find homes in Winter Park, FL that sold since January 1, 2026."
+          "Look up 140 New Montgomery St, San Francisco, CA 94105: assessed value, property tax, and last sale.",
+          "Look up San Francisco parcel 0207-032. Who owns it, and what is it assessed at?",
+          "Find house sales with 3+ beds in the last 12 months within 1 mile of Dolores Park, San Francisco."
         ],
         "brandColor": "#20C1AE",
         "composerIcon": "./assets/icon.png",
@@ -106,7 +124,7 @@
         "countries": [
           "US"
         ],
-        "release_notes": "Initial release: address, parcel/APN, property search, nearby search, comparable sales, and owner-name tools over Realie's hosted MCP server, plus a property-research skill."
+        "release_notes": "Updates the subtitle, description, keywords, and starter prompts. The property-research skill now has clearer steps for paging, city names, addresses with no match, recent sales, and account call limits. The MCP server URL has not changed."
       }
     }
   }
