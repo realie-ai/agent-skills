@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "realie": {
+      "type": "http",
+      "url": "https://app.realie.ai/api/mcp"
+    }
+  }
+}
