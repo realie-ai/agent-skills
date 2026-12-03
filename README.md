@@ -7,7 +7,7 @@ This plugin is made by [Realie](https://www.realie.ai). It covers all 50 states,
 ## Try asking
 
 - "Look up 415 Mission St, San Francisco, CA and give me its assessed value."
-- "Look up parcel 3720-009 in San Francisco County, CA and show its sales history."
+- "Look up parcel 3722-080 in San Francisco County, CA and show its sales history."
 - "Find comps for condos within a mile of 415 Mission St, San Francisco, CA."
 
 ## What's included
@@ -15,7 +15,7 @@ This plugin is made by [Realie](https://www.realie.ai). It covers all 50 states,
 - **MCP server** (`.mcp.json` for Claude, `mcp.json` for Cursor): `https://app.realie.ai/api/mcp`, Streamable HTTP. Sign in with your Realie account (OAuth) the first time a tool runs. No API key goes in the config.
 - **Skill** (`skills/realie-property-research`): how to pick the right tool, reuse parcel IDs, and page results.
 
-The plugin runs no code on your computer. When the agent calls a tool, what you are looking up (such as an address, parcel number, location, or owner name) goes to Realie at `app.realie.ai` under your Realie account. The plugin connects to no other service.
+The plugin runs no code on your computer. When the agent calls a tool, what you are looking up (such as an address, parcel number, location, or owner name) goes to Realie at `app.realie.ai` under your Realie account. Sign-in happens at `accounts.realie.ai` and `clerk.realie.ai`. The plugin connects to no other service.
 
 ## Tools
 
@@ -30,14 +30,14 @@ All tools are read-only.
 | `comparables` | Comparable sales near a subject property, filtered by size, beds, baths, price, type, and time frame |
 | `owner_search` | Properties held by a named owner |
 
-List tools return up to 10 properties per call and page with a cursor or offset.
+List tools return up to 10 properties per call. Ask for more to get the next page; `comparables` has no next page.
 
 ## Install
 
 ### Claude
 
 - **Web and desktop (connector only):** open the [Realie listing](https://claude.ai/directory/connectors/app-realie-ai), add it, and sign in to Realie. It then works in the mobile apps too. On Team and Enterprise plans, an Owner adds it first.
-- **Web and desktop (plugin, with the skill):** on the [GitHub repo](https://github.com/realie-ai/agent-skills), choose **Code**, then **Download ZIP**. In Claude, open [Customize > Plugins](https://claude.ai/customize/plugins), choose **Add**, then **Upload plugin**, and pick the ZIP. Open the plugin's **Connectors** tab, connect Realie, and sign in.
+- **Web and desktop (plugin, with the skill):** on the [GitHub repo](https://github.com/realie-ai/agent-skills), choose **Code**, then **Download ZIP**. In Claude, open [Customize > Plugins](https://claude.ai/customize/plugins), choose **Add**, then **Upload plugin**, and pick the ZIP. Open the plugin's **Connectors** tab, add or connect Realie, and sign in. On Team and Enterprise plans, an Owner adds the connector first.
 - **Claude Code (plugin, with the skill):** run this, start a new session, then use `/mcp` to sign in to Realie:
 
   ```bash
@@ -70,7 +70,7 @@ Realie is not in the Cursor Marketplace yet; the listing is waiting for Cursor's
 
 ## Account and billing
 
-Sign in with your Realie account when prompted; new accounts are created in the same window. A Free account gets 25 property calls a month over MCP with no card. For more, add a card and turn on on-demand usage in [Billing](https://app.realie.ai/billing); both are needed, and on-demand calls are charged per call. The REST API, the CLI, and API keys need a card. Comparables are on every plan. Each successful call uses one token from your plan's monthly allowance; empty results and errors are not billed. See [Plans and Pricing](https://docs.realie.ai/api-reference/pricing).
+Sign in with your Realie account when prompted; new accounts are created in the same window. A Free account gets 25 property calls a month over MCP with no card. For more, add a card and turn on on-demand usage in [Billing](https://app.realie.ai/billing); both are needed, and on-demand calls are charged per call. Each successful call uses one token from your plan's monthly allowance; empty results and errors are not billed. See [Plans and Pricing](https://docs.realie.ai/api-reference/pricing).
 
 Realie is not a consumer reporting agency. Realie data may not be used to decide an individual's eligibility for credit, insurance, employment, or housing. See the [Terms](https://www.realie.ai/terms) and [Privacy Policy](https://www.realie.ai/privacy).
 
