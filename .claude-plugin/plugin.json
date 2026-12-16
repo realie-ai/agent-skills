@@ -1,0 +1,30 @@
+{
+  "name": "realie",
+  "displayName": "Realie",
+  "version": "1.0.1",
+  "description": "Look up U.S. real estate data from Realie: property records by address or parcel number (APN), searches by area, nearby parcels, and comps. Owners, sales history, mortgages, liens, tax assessments, and value estimates in all 50 states.",
+  "author": {
+    "name": "Realie",
+    "email": "support@realie.ai",
+    "url": "https://www.realie.ai"
+  },
+  "homepage": "https://docs.realie.ai/realie-mcp-server",
+  "repository": "https://github.com/realie-ai/agent-skills",
+  "license": "MIT",
+  "keywords": [
+    "realie",
+    "real estate data",
+    "property records",
+    "property data",
+    "comps",
+    "parcel",
+    "apn",
+    "avm",
+    "mcp"
+  ],
+  "icon": "./assets/logo-plate.png",
+  "documentationUrl": "https://docs.realie.ai/realie-mcp-server",
+  "supportUrl": "https://www.realie.ai/contact",
+  "privacyPolicyUrl": "https://www.realie.ai/privacy",
+  "termsOfServiceUrl": "https://www.realie.ai/terms"
+}
